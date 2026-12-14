@@ -32,8 +32,8 @@ public class StrongStrategy implements AiStrategy, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	private final Player player;
-	private final Game game;
+	protected final Player player;
+	protected final Game game;
 	private transient Map<Field, Map<Field, Integer>> distances;
 
 	public StrongStrategy(Player player, Game game) {
@@ -125,16 +125,23 @@ public class StrongStrategy implements AiStrategy, Serializable {
 	@Override
 	public void command() {
 		CombatCommandPhase phase = (CombatCommandPhase) game.getCurrentPhase();
-		CommandCenter cc = phase.getCc();
-		var counter = phase.getCombatPhaseRoundCounter();
-		boolean lastRound = counter.getCurrentRound() == counter.getMaxRounds();
+		plan(phase.getCc(), isLastRound());
+		phase.execDoneButton(player);
+	}
+
+	protected boolean isLastRound() {
+		var counter = ((CombatCommandPhase) game.getCurrentPhase()).getCombatPhaseRoundCounter();
+		return counter.getCurrentRound() == counter.getMaxRounds();
+	}
+
+	/** Adds this player's orders to cc. Every unit must already have an order (FORTIFY by default). */
+	void plan(CommandCenter cc, boolean lastRound) {
 		Set<Unit> busy = new HashSet<>();
 		Set<Field> attacked = new HashSet<>();
 		planAttacks(cc, busy, attacked);
 		planBombards(cc, busy, attacked);
 		planMoves(cc, busy, lastRound);
 		planSupports(cc, busy);
-		phase.execDoneButton(player);
 	}
 
 	/** Attack only where we win even if the defender fortifies and gets every possible support. */
@@ -302,7 +309,7 @@ public class StrongStrategy implements AiStrategy, Serializable {
 	// BOARD KNOWLEDGE (only positions, never the opponent's orders)
 
 	/** Strongest attack the enemy can throw at field f: attacker strength plus supporters next to both fields. */
-	private int attackThreat(Field f) {
+	int attackThreat(Field f) {
 		int max = 0;
 		for (Field from : f.getNeighbors()) {
 			if (isEnemyFighter(from.getUnit())) {
@@ -328,11 +335,11 @@ public class StrongStrategy implements AiStrategy, Serializable {
 		return unit.getPossibleCommandTypes(cc, target).contains(type);
 	}
 
-	private Player enemy() {
+	protected Player enemy() {
 		return game.getOtherPlayer(player);
 	}
 
-	private List<Unit> units(Player p) {
+	protected List<Unit> units(Player p) {
 		return game.getBoard().getFields().stream().map(Field::getUnit).filter(u -> u != null && u.getPlayer() == p)
 				.toList();
 	}
@@ -353,11 +360,11 @@ public class StrongStrategy implements AiStrategy, Serializable {
 		return u != null && u.getPlayer() != player && isFighter(u);
 	}
 
-	private boolean isOwnCity(Field f) {
+	protected boolean isOwnCity(Field f) {
 		return f.getStructure() != null && f.getStructure().getPlayer() == player;
 	}
 
-	private boolean isEnemyCity(Field f) {
+	protected boolean isEnemyCity(Field f) {
 		return f.getStructure() != null && f.getStructure().getPlayer() != player;
 	}
 
@@ -370,7 +377,7 @@ public class StrongStrategy implements AiStrategy, Serializable {
 	}
 
 	/** Steps between two hexes, found once per start field by breadth-first search. */
-	private int dist(Field a, Field b) {
+	protected int dist(Field a, Field b) {
 		if (distances == null) {
 			distances = new HashMap<>();
 		}

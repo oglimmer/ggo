@@ -9,6 +9,7 @@ import org.junit.Test;
 
 import de.oglimmer.ggo.logic.ai.AiStrategy;
 import de.oglimmer.ggo.logic.ai.RandomStrategy;
+import de.oglimmer.ggo.logic.ai.SmartStrategy;
 import de.oglimmer.ggo.logic.ai.StrongStrategy;
 import de.oglimmer.ggo.logic.phase.CombatCommandPhase;
 import de.oglimmer.ggo.logic.phase.CombatDisplayPhase;
@@ -68,8 +69,13 @@ public class AiStrengthTest {
 
 	/** Wins, draws, losses of the first AI, half the games on each side. */
 	static int[] series(BiFunction<Player, Game, AiStrategy> first, BiFunction<Player, Game, AiStrategy> second) {
+		return series(first, second, GAMES);
+	}
+
+	static int[] series(BiFunction<Player, Game, AiStrategy> first, BiFunction<Player, Game, AiStrategy> second,
+			int games) {
 		int[] result = new int[3];
-		for (int i = 0; i < GAMES; i++) {
+		for (int i = 0; i < games; i++) {
 			int diff = play(first, second, i % 2 == 0);
 			result[diff > 0 ? 0 : diff == 0 ? 1 : 2]++;
 		}
@@ -81,6 +87,20 @@ public class AiStrengthTest {
 		int[] r = series(StrongStrategy::new, RandomStrategy::new);
 		System.out.printf("Strong vs Random: %d won, %d draw, %d lost%n", r[0], r[1], r[2]);
 		assertTrue("Strong should win at least 80% against Random", r[0] >= GAMES * 0.8);
+	}
+
+	/**
+	 * Smart is slow (about 6 s a game), so by default this only plays 2 games to
+	 * show it runs. Strength check: mvn test -Dtest=AiStrengthTest -DsmartGames=60
+	 */
+	@Test
+	public void smartBeatsStrong() {
+		int games = Integer.getInteger("smartGames", 2);
+		int[] r = series(SmartStrategy::new, StrongStrategy::new, games);
+		System.out.printf("Smart vs Strong: %d won, %d draw, %d lost%n", r[0], r[1], r[2]);
+		if (games >= 20) {
+			assertTrue("Smart should win more than it loses against Strong", r[0] > r[2]);
+		}
 	}
 
 	@Test

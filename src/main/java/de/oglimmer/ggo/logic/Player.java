@@ -47,6 +47,7 @@ public class Player {
 	private int credits;
 
 	@Getter
+	@Setter
 	private int score;
 
 	@Getter

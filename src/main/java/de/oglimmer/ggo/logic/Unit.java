@@ -129,7 +129,8 @@ public class Unit implements Serializable {
 			// Also check if there's a unit on this field that is providing support
 			if (!occupiedByOwnUnit && f.getUnit() != null && f.getUnit().getPlayer() == player && f.getUnit() != this) {
 				Command cmdForUnitOnField = cc.getByUnit(f.getUnit());
-				if (cmdForUnitOnField != null && cmdForUnitOnField.commandType().isSupport()) {
+				// An own unit that stays (support or bombard) blocks the field: two own units cannot share it.
+				if (cmdForUnitOnField != null && !cmdForUnitOnField.commandType().isMove()) {
 					occupiedByOwnUnit = true;
 				}
 			}

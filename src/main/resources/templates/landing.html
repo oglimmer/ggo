@@ -26,6 +26,7 @@
             <a th:if="${player != null}" class="action resume" th:href="@{/Board(playerId=${player.id})}"><i data-icon="play"></i>Resume game<i data-icon="arrow"></i></a>
             <button class="action" data-start="Ai" data-level="easy"><i data-icon="cpu"></i>Play vs AI · Easy<i data-icon="arrow"></i></button>
             <button class="action primary" data-start="Ai" data-level="hard"><i data-icon="cpu"></i>Play vs AI · Hard<i data-icon="arrow"></i></button>
+            <button class="action" data-start="Ai" data-level="expert"><i data-icon="cpu"></i>Play vs AI · Expert<i data-icon="arrow"></i></button>
             <a class="action" th:href="@{/CreateGame}"><i data-icon="users"></i>Multiplayer<i data-icon="arrow"></i></a>
             <button class="action" data-start="Tutorial"><i data-icon="cap"></i>Tutorial<i data-icon="arrow"></i></button>
             <a class="action" th:href="@{/Help}"><i data-icon="book"></i>Field manual<i data-icon="arrow"></i></a>

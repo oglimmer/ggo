@@ -24,6 +24,27 @@ public class MatchTest {
     }
 
     @Test
+    public void unitCannotMoveOntoOwnBombardingUnit() {
+        Player green = player(Side.GREEN);
+        player(Side.RED);
+        Board board = game.getBoard();
+        Unit tank = place(green, UnitType.TANK, board.getField("4:4"));
+        Unit artillery = place(green, UnitType.ARTILLERY, board.getField("5:4"));
+        place(game.getPlayers().get(1), UnitType.INFANTERY, board.getField("6:4"));
+        var cc = new de.oglimmer.ggo.logic.battle.CommandCenter(game);
+        cc.setAllToFortify();
+        cc.addCommand(artillery, board.getField("6:4"), de.oglimmer.ggo.logic.battle.CommandType.BOMBARD);
+        assertFalse(tank.getPossibleCommandTypes(cc, board.getField("5:4")).contains(de.oglimmer.ggo.logic.battle.CommandType.MOVE));
+    }
+
+    private static Unit place(Player p, UnitType type, Field f) {
+        Unit u = new Unit(p, type);
+        u.setDeployedOn(f);
+        f.setUnit(u);
+        return u;
+    }
+
+    @Test
     public void soloMatchReportsEachPhaseAndCarriesUnspentCredits() {
         Player green = player(Side.GREEN);
         Player red = player(Side.RED);

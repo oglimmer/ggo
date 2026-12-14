@@ -2,6 +2,7 @@ package de.oglimmer.ggo.web;
 
 import de.oglimmer.ggo.logic.ai.ChatGPTStrategy;
 import de.oglimmer.ggo.logic.ai.RandomStrategy;
+import de.oglimmer.ggo.logic.ai.SmartStrategy;
 import de.oglimmer.ggo.logic.ai.StrongStrategy;
 import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.http.Cookie;
@@ -29,7 +30,8 @@ public class CreateAiQueryController extends BaseController {
 		Game game = Games.<Game>getGames().createGame();
 		Player player = game.createPlayer();
 		game.createAiPlayer(useChatGPT ? ChatGPTStrategy.class
-				: "easy".equals(level) ? RandomStrategy.class : StrongStrategy.class);
+				: "easy".equals(level) ? RandomStrategy.class
+				: "expert".equals(level) ? SmartStrategy.class : StrongStrategy.class);
 		game.getCurrentPhase().init();
 		response.addCookie(new Cookie("playerId", player.getId()));
 		return ResponseEntity.ok(new Result(player.getId()));
