@@ -1,41 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('GridGameOne', ~{::content})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Grid Game One', ~{::content})}">
 <th:block th:fragment="content">
-
-    <div class="jumbotron hero-section">
-        <h1>Grid Game One</h1>
-        <p class="subtitle">An open source, 2-player, hex-field based, <strong>no-luck</strong> strategy game.</p>
-        <div class="cta-group">
-            <a class="btn btn-primary btn-lg" th:href="@{/CreateGame}">Create Game</a>
-        </div>
-        <p class="video-link">
-            New here? Watch the <a href="https://www.youtube.com/embed/kCPBiaSKDY4" target="_blank">tutorial on YouTube</a>
-        </p>
-        <div id="availGames" class="available-games"></div>
-    </div>
-
-    <div th:if="${player != null}" class="rejoin-banner">
-        <span style="color: #d4a017; font-weight: 500; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em;">Active mission detected</span>
-        <a class="btn btn-primary" th:href="@{/Board(playerId=${player.id})}">
-            Re-join game <span th:text="${game.id}">??</span> as <span th:text="${player.side}">??</span>
-        </a>
-    </div>
-
-    <div class="notification-section">
-        <div class="section-title">Get notified when someone creates a game</div>
-        <form th:action="@{/Landing}" method="post">
-            <div class="inline-form">
-                <input class="form-control" name="email" placeholder="Your email address" />
-                <button class="btn btn-primary" type="submit">Register</button>
-            </div>
-            <p class="consent-text">
-                By entering your email, you consent to us storing it solely to notify you when a new game is created.
-                See our <a th:href="@{/Impressum}">Privacy Policy</a>. You can withdraw consent at any time.
-            </p>
-        </form>
-    </div>
-
-    <script data-main="js/landing.js" th:src="@{/webjars/requirejs/2.2.0/require.min.js}"></script>
-
+    <div class="embers" aria-hidden="true"></div>
+    <section class="menu">
+        <h1 aria-label="Grid Game One">
+            <svg viewBox="0 0 420 224" aria-hidden="true" class="wordmark">
+                <defs>
+                    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+                        <feTurbulence type="fractalNoise" baseFrequency=".41" numOctaves="3" stitchTiles="stitch"/>
+                        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -2.63"/>
+                        <feComposite in="SourceGraphic" operator="out"/>
+                    </filter>
+                </defs>
+                <g filter="url(#grain)">
+                    <text x="0" y="106" textLength="419" lengthAdjust="spacingAndGlyphs" fill="#fff6dc">GRID GAME</text>
+                    <g fill="#ffb329">
+                        <text x="116" y="216" textLength="188" lengthAdjust="spacingAndGlyphs">ONE</text>
+                        <path id="wing" d="M3 137h102v18H15zm18 27h84v18H33zm18 27h66v18H51z"/>
+                        <use href="#wing" transform="translate(420 0) scale(-1 1)"/>
+                    </g>
+                </g>
+            </svg>
+        </h1>
+        <nav aria-label="Main menu">
+            <a th:if="${player != null}" class="action resume" th:href="@{/Board(playerId=${player.id})}"><i data-icon="play"></i>Resume game<i data-icon="arrow"></i></a>
+            <button class="action" data-start="Ai" data-level="easy"><i data-icon="cpu"></i>Play vs AI · Easy<i data-icon="arrow"></i></button>
+            <button class="action primary" data-start="Ai" data-level="hard"><i data-icon="cpu"></i>Play vs AI · Hard<i data-icon="arrow"></i></button>
+            <a class="action" th:href="@{/CreateGame}"><i data-icon="users"></i>Multiplayer<i data-icon="arrow"></i></a>
+            <button class="action" data-start="Tutorial"><i data-icon="cap"></i>Tutorial<i data-icon="arrow"></i></button>
+            <a class="action" th:href="@{/Help}"><i data-icon="book"></i>Field manual<i data-icon="arrow"></i></a>
+        </nav>
+        <div role="alert" id="start-error"></div>
+    </section>
 </th:block>
 </html>

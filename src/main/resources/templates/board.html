@@ -1,71 +1,71 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>GridGameOne</title>
-	<link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}" />
-	<link rel="stylesheet" th:href="@{/css/styles.css}" />
-</head>
-<body>
-
-	<nav class="navbar navbar-inverse navbar-default">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" th:href="@{/}">GridGameOne</a>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Battlefield · Grid Game One', ~{::content})}">
+<th:block th:fragment="content">
+    <link rel="stylesheet" th:href="@{/css/board.css}">
+    <section id="battle" th:attr="data-player=${playerId}">
+        <div class="scoreboard">
+            <div id="left-team" class="green"></div>
+            <strong id="turn">Connecting</strong>
+            <div id="right-team" class="red"></div>
         </div>
-        <div id="navbar" class="navbar-collapse collapse">
-			<ul class="nav navbar-nav navbar-right">
-				<li><a th:href="@{/Help}" target="_blank">Instructions</a></li>
-			</ul>
+        <div id="field">
+            <svg id="map" viewBox="-4 -4 1058 783" role="group" aria-label="Battlefield">
+                <defs>
+                    <clipPath id="terrain"></clipPath>
+                    <path id="hex" d="M0 -50 50 -25 50 25 0 50 -50 25 -50 -25Z"/>
+                </defs>
+                <image th:href="@{/images/valley.webp}" width="1050" height="775" preserveAspectRatio="xMidYMid slice" clip-path="url(#terrain)"/>
+                <g id="tiles"></g>
+                <g id="pieces"></g>
+                <g id="arrows"></g>
+            </svg>
         </div>
-      </div>
-    </nav>
-
-	<div id="boardContainer">
-		<div id="messageDiv">
-			<div id="messageOpponentConnectionLost"></div>
-			<div id="messageScore">Your score: 0, opponents score: 0</div>
-			<div id="messageTitle">waiting for server message ...</div>
-			<div id="messageInfo"></div>
-			<div id="messageError"></div>
-		</div>
-
-		<div id="boardDiv"></div>
-
-		<footer style="padding: 16px 0; margin-top: 16px; border-top: 1px solid rgba(42, 82, 60, 0.4);">
-			<p style="color: #4a6a58; font-size: 0.8rem; font-family: 'Share Tech Mono', monospace;">
-				Created by <a href="http://oglimmer.de" target="_blank" style="color: #4a6a58;">oglimmer.de</a>
-				&middot; <span th:text="${longVersion}">??</span>
-				&middot; <a th:href="@{/Impressum}" style="color: #4a6a58;">Impressum / Privacy</a>
-			</p>
-		</footer>
-	</div>
-
-	<!-- resources -->
-	<img id="infantry_red" th:src="@{/images/infantry_red.png}" style="display: none" />
-	<img id="infantry_green" th:src="@{/images/infantry_green.png}" style="display: none" />
-	<img id="tank_green" th:src="@{/images/tank_green.png}" style="display: none" />
-	<img id="tank_red" th:src="@{/images/tank_red.png}" style="display: none" />
-	<img id="airborne_green" th:src="@{/images/airborne_green.png}" style="display: none" />
-	<img id="airborne_red" th:src="@{/images/airborne_red.png}" style="display: none" />
-	<img id="helicopter_green" th:src="@{/images/helicopter_green.png}" style="display: none" />
-	<img id="helicopter_red" th:src="@{/images/helicopter_red.png}" style="display: none" />
-	<img id="artillery_green" th:src="@{/images/artillery_green.png}" style="display: none" />
-	<img id="artillery_red" th:src="@{/images/artillery_red.png}" style="display: none" />
-	<img id="city_red" th:src="@{/images/city_red.png}" style="display: none" />
-	<img id="city_green" th:src="@{/images/city_green.png}" style="display: none" />
-
-	<script th:inline="javascript">
-		var ggoPlayerId = /*[[${playerId}]]*/ "";
-	</script>
-	<script data-main="js/board.js" th:src="@{/webjars/requirejs/2.2.0/require.min.js}"></script>
-
-</body>
+        <aside>
+            <div class="phase-heading">
+                <div>
+                    <div class="micro" id="mode"></div>
+                    <h1 id="phase">Connecting</h1>
+                </div>
+                <span id="budget"><i data-icon="coins"></i><b id="credits"></b></span>
+            </div>
+            <div id="info" aria-live="polite">
+                <p id="guide"></p>
+                <p id="connection"></p>
+                <p id="error" role="alert"></p>
+            </div>
+            <div id="shop"></div>
+            <section id="reserves" hidden>
+                <h3 class="micro">Reserves <span id="count"></span></h3>
+                <div id="hand"></div>
+            </section>
+            <div id="orders" hidden>
+                <h3 class="micro">Orders</h3>
+                <div class="legend"><span>Fortify</span><span>Move</span><span>Support</span><span>Bombard</span></div>
+                <div id="report"></div>
+            </div>
+            <button id="done" class="action primary" hidden></button>
+            <a class="back" th:href="@{/}"><i data-icon="back"></i>Main menu</a>
+        </aside>
+    </section>
+    <dialog id="skip">
+        <form method="dialog">
+            <h2>Skip draft?</h2>
+            <p>You’ll keep your credits and play this turn without reinforcements.</p>
+            <button value="cancel" class="action primary">Keep drafting</button>
+            <button value="skip" class="action">Skip draft</button>
+        </form>
+    </dialog>
+    <dialog id="choice"><h2>Choose an order</h2><div id="options"></div></dialog>
+    <dialog id="result">
+        <p id="summary" class="micro"></p>
+        <h2 id="outcome"></h2>
+        <p id="detail"></p>
+        <button class="action" data-start="Ai" data-level="easy">Play vs AI · Easy</button>
+        <button class="action primary" data-start="Ai" data-level="hard">Play vs AI · Hard</button>
+        <a class="action" th:href="@{/}">Main menu</a>
+        <div id="start-error" role="alert"></div>
+    </dialog>
+    <script defer th:src="@{/js/app/ObjectMerger.js}"></script>
+    <script defer th:src="@{/js/board.js}"></script>
+</th:block>
 </html>

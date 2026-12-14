@@ -31,44 +31,32 @@ public class TutorialStepFactory {
 				/* Some texts at the beginning */
 
 				.newPhase(TextBuilder.class)
-				.setTitle("Welcome commander! This is the tutorial for Grid Game One. It will show you how to "
-						+ "play this game."
-						+ " Keep in mind that a summary of the rules are always available from the 'Instructions' "
-						+ "link on the top right. Now click the 'Done' button at the bottom.")
+				.setTitle("Welcome, Commander. Learn the game by playing one turn. Choose Done to advance. The field manual is always available above.")
 				.setHideScore(true).setHideInfo(true).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("The goal of the game is to score the most points in 5 turns, where each turn has 3 phases:"
-						+ " Draft, Deploy and Combat/Move. Let's start with the first phase in the first turn: Draft units. "
-						+ "Click the done button.")
+				.setTitle("Score the most points over five turns to win. Each turn starts with a draft, followed by deployment and three rounds of combat. Choose Done to begin.")
 				.setHideScore(true).setHideInfo(true).end()
 
 				/* Draft */
 
 				.newPhase(DraftBuilder.class)
-				.setTitle("For each turn you get plus " + DraftPhase.CREDITS_PER_TURN
-						+ " credits. You can spend or save them. Let's start with drafting an infantery unit for "
-						+ UnitType.INFANTERY.getCost() + " credits by clicking on the icon at the bottom.")
+				.setTitle("You earn 1,000 credits each turn. Unspent credits carry over. Recruit an infantry unit for 100 credits.")
 				.setUnitType(UnitType.INFANTERY).end()
 
 				.newPhase(DraftBuilder.class)
-				.setTitle("You got 1 infantry unit into your hand. Now let's buy a tank unit. Tank units are very "
-						+ "similar to infantries, but stronger in strength. We'll talk about strength later."
-						+ " Click on the tank icon and buy a tank unit for " + UnitType.TANK.getCost() + " credits.")
+				.setTitle("Your infantry is in reserve. Recruit a tank for 250 credits. It has twice the strength of infantry.")
 				.setUnitType(UnitType.TANK).end()
 
 				.newPhase(DraftBuilder.class)
-				.setTitle("Now buy a helicopter unit. Helicopters have a strength of 1, but can also bombard "
-						+ "enemy units within the range of 1 field.")
+				.setTitle("Recruit a helicopter. It can bombard an enemy one hex away.")
 				.setUnitType(UnitType.HELICOPTER).end()
 
 				.newPhase(DraftBuilder.class)
-				.setTitle("Finally buy an artillery unit. They have a strength of 0, but can bombard enemy units "
-						+ "within a range of 2 fields.")
+				.setTitle("Recruit artillery. It has zero base strength but can bombard enemies up to two hexes away.")
 				.setUnitType(UnitType.ARTILLERY).end()
 
-				.newPhase(TextBuilder.class).setTitle("You don't have enough credits left to buy another unit."
-						+ " Press done to complete your draft phase.")
+				.newPhase(TextBuilder.class).setTitle("You have 50 credits left. Choose Done to finish your draft.")
 				.end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -90,19 +78,15 @@ public class TutorialStepFactory {
 				}).end()
 
 				.newPhase(DeployBuilder.class)
-				.setTitle("The deploy phase was started by your opponent, who put an infantry on the board. "
-						+ "While the draft phase was played in parallel by both players, in the deploy phase every "
-						+ "player deploys one unit at a time. So it is your turn now. Deploy the "
-						+ "infantry! Click on the unit.")
+				.setTitle("Your opponent had more credits left, so they deployed first. Take turns placing one unit at a time. Select your infantry from the reserves.")
 				.setUnitType(UnitType.INFANTERY).end()
 
 				.newPhase(DeployBuilder.class)
-				.setTitle("You can deploy a unit to all fields on your side of the board. For this tutorial deploy the"
-						+ " infantry on the one highlighted field to oppose the enemy infantry.")
+				.setTitle("Normally you can deploy anywhere on your half. For this exercise, place your infantry on the highlighted hex beside the enemy infantry.")
 				.setField(game.getBoard().getField("4:5")).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("Now the enemy player deploys a second unit. Press done to see what the opponent does.").end()
+				.setTitle("Your opponent gets the next deployment. Choose Done to see their move.").end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
 					Player opponent = game.getPlayers().get(1);
@@ -111,11 +95,10 @@ public class TutorialStepFactory {
 				}).end()
 
 				.newPhase(DeployBuilder.class)
-				.setTitle("The opponent deployed a tank next to his infantry. "
-						+ "It's time for you to deploy your second unit. Click on the tank.")
+				.setTitle("A red tank has joined the enemy infantry. Select your tank from the reserves.")
 				.setUnitType(UnitType.TANK).end()
 
-				.newPhase(DeployBuilder.class).setTitle("Deploy your tank to the highlighted field.")
+				.newPhase(DeployBuilder.class).setTitle("Deploy your tank on the highlighted hex.")
 				.setField(game.getBoard().getField("4:4")).end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -124,18 +107,17 @@ public class TutorialStepFactory {
 					game.getCurrentPhase().execCmd(opponent, "selectTargetField", "5:3");
 				}).end()
 
-				.newPhase(DeployBuilder.class).setTitle("Click on the helicopter.").setUnitType(UnitType.HELICOPTER)
+				.newPhase(DeployBuilder.class).setTitle("Select your helicopter from the reserves.").setUnitType(UnitType.HELICOPTER)
 				.end()
 
-				.newPhase(DeployBuilder.class).setTitle("Deploy this helicopter to the highlighted field.")
+				.newPhase(DeployBuilder.class).setTitle("Deploy your helicopter on the highlighted hex.")
 				.setField(game.getBoard().getField("4:3")).end()
 
 				.newPhase(DeployBuilder.class)
-				.setTitle(
-						"The opponent didn't buy a 4th unit. So you can deploy your last unit right away. Click on the artillary.")
+				.setTitle("Your opponent is out of reserves. Select your artillery.")
 				.setUnitType(UnitType.ARTILLERY).end()
 
-				.newPhase(DeployBuilder.class).setTitle("Deploy this artillary to the highlighted field.")
+				.newPhase(DeployBuilder.class).setTitle("Deploy your artillery on the highlighted hex.")
 				.setField(game.getBoard().getField("3:5")).end()
 
 				/* Combat */
@@ -143,24 +125,15 @@ public class TutorialStepFactory {
 				/* --round:1 */
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("After the last unit is deployed the game proceeds to the combat/move phase. "
-						+ "This phase is devided into 3 turns. Each turn has a command and a view part."
-						+ "In the command part you can give each unit one of up to 4 commands: fortify, move/attack, support or bombarb."
-						+ "While every unit has fortify and move, not every unit has attack, support or bombarb. "
-						+ "Let's start with giving a command to the infatry unit. Click the infantry unit.")
+				.setTitle("Each combat round gives every unit one order. Both sides plan in secret and reveal orders together. Select your infantry on the map.")
 				.setUnit(game.getBoard().getField("4:5")).end()
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("To command the infantry 'move into the left field' -"
-						+ " where the enemy infantry is currently located - click on that highlighted field.")
+				.setTitle("Select the highlighted enemy infantry to move into its hex.")
 				.setField(game.getBoard().getField("5:5")).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("The red arrow indicates that a unit will move to another field."
-						+ " A battle will take place on that target field if it has two opposing "
-						+ "units after the movements are done. So no battle occur if the enemy player moves his unit away."
-						+ " All units showing an 'F' will fortify. That means they will get +1 strength. "
-						+ "Press the done button to finish your command round.")
+				.setTitle("A red arrow marks a move. Units marked F fortify for +1 defense. Choose Done to reveal the opposing orders.")
 				.end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -173,11 +146,7 @@ public class TutorialStepFactory {
 				}).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("After both players finsihed their command round, you will see your and the"
-						+ " opponents commands. In this game the opponent only commanded his infantry to move towards your infantry."
-						+ " This leads to the only situation where to units battle each other while not ending up on the same field."
-						+ " That means crossing an enemy unit will also let those units battle each other. As both units have a strength"
-						+ " of 1, they both get killed and thus removed from play. Press the done button to proceed to combat round 2.")
+				.setTitle("The two infantry units are crossing paths. They fight even though they are moving to different hexes. Their strengths match, so both fall. Choose Done to resolve the round.")
 				.end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -189,26 +158,24 @@ public class TutorialStepFactory {
 				/* --round:2 */
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("Before we give our commands for the second round, let's have a look at the score resulting "
-						+ "round 1. You can see that both players scored 10 points. A player scores 10 points when"
-						+ "a unit moves to another field and kills an enemy unit. A player socres 5 points for "
-						+ "each bombardment. A player scores 25 points for occupying a city at the end of a turn. "
-						+ "In the second round we will use the bombard ability from the artillery to destroy the "
-						+ "enemy tank. Click the artillery unit.")
+				.setTitle("Each side earned 10 points for a moving attack. In round two, try a bombardment worth 5 points. Select your artillery.")
 				.setUnit(game.getBoard().getField("3:5")).end()
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("Bombardments will always destroy the enemy unit. Select the enemy tank as the destination.")
+				.setTitle("Select the enemy tank two hexes away. A bombard kills any unit that does not fortify this round.")
 				.setField(game.getBoard().getField("5:4")).end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
-					game.getCurrentPhase().execCmd(game.getPlayers().get(0), "button", "doneButton");
-					game.getCurrentPhase().execCmd(game.getPlayers().get(1), "button", "doneButton");
+					Player opponent = game.getPlayers().get(1);
+					BasePhase currentPhase = game.getCurrentPhase();
+					currentPhase.execCmd(opponent, "selectUnit", game.getBoard().getField("5:4").getUnit().getId());
+					currentPhase.execCmd(opponent, "selectTargetField", "5:3");
+					currentPhase.execCmd(game.getPlayers().get(0), "button", "doneButton");
+					currentPhase.execCmd(opponent, "button", "doneButton");
 				}).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("The opponent didn't give any command to an emeny unit. As a result"
-						+ " of this round only the enemy tank got destroyed.")
+				.setTitle("The enemy tank supports its helicopter, so it is not fortified. Your bombard removes it. Choose Done to resolve this round.")
 				.end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -220,14 +187,11 @@ public class TutorialStepFactory {
 				/* --round:3 */
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("Round 3 of the combat phase. Let's have a look at the last command: "
-						+ "support. All units except for the artillery can support another unit. Supporting another "
-						+ "unit will give the supported unit +1 strength. Let's try that. Click the tank.")
+				.setTitle("In round three, try support. Any unit except artillery can give an adjacent ally +1 strength. Select your tank.")
 				.setUnit(game.getBoard().getField("4:4")).end()
 
 				.newPhase(CombatBuilder.class)
-				.setTitle("Now click the helicopter to support it. As a helicopter has a strength of 1"
-						+ ", with the support from the tank and its own fortify command, the helicopter has a total strength of 3.")
+				.setTitle("Select your helicopter to support it. With support and fortification, its strength rises to three.")
 				.setField(game.getBoard().getField("4:3")).end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -242,9 +206,7 @@ public class TutorialStepFactory {
 				}).end()
 
 				.newPhase(TextBuilder.class)
-				.setTitle("The opponent commanded his helicopter to bombard your helicopter. As a bombard "
-						+ "always results in defeading a unit, your helicopter is lost. Maybe it would have been wiser"
-						+ " to give your helicopter also a bombard command to the enemy helicopter.")
+				.setTitle("The enemy helicopter chose bombardment. Your helicopter stays fortified, so it survives. Choose Done to finish the turn.")
 				.end()
 
 				.newPhase(CodeExecBuilder.class).exec(() -> {
@@ -256,12 +218,7 @@ public class TutorialStepFactory {
 				/* Draft */
 
 				.newPhase(EndBuilder.class)
-				.setTitle("At this point the second turn has started. Once again you"
-						+ " get additional 1000 credits to draft new units, which you will deploy on the board, which"
-						+ " will end up moving/supporting/bombarding/fortifying. Before you close this and create a real game"
-						+ " against a human opponent, keep in mind that the instructions are always available via the top right"
-						+ " link 'instructions'. Also remember that you win a game by scoring more points than your opponent -"
-						+ " not having more units or surviving longer.")
+				.setTitle("Training complete. Each enemy city occupied at the end of a turn earns 25 points. Aim for the highest score after five turns.")
 				.end()
 
 				.newPhase(EndBuilder.class).setTitle("NEVER REACHABLE.").end()

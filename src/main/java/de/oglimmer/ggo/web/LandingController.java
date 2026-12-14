@@ -1,5 +1,7 @@
 package de.oglimmer.ggo.web;
 
+import de.oglimmer.ggo.logic.phase.TutorialDelegateEndPhase;
+import de.oglimmer.ggo.logic.phase.GameFinishedPhase;
 import de.oglimmer.ggo.db.GameNotification;
 import de.oglimmer.ggo.db.GameNotificationsDao;
 import de.oglimmer.ggo.email.EmailService;
@@ -32,7 +34,9 @@ public class LandingController extends BaseController {
 			for (Cookie cookie : request.getCookies()) {
 				if ("playerId".equals(cookie.getName())) {
 					game = Games.<Game> getGames().getGameByPlayerId(cookie.getValue());
-					if (game != null) {
+					if (game != null && game.getPlayers().size() == 2
+							&& !(game.getCurrentPhase() instanceof GameFinishedPhase)
+							&& !(game.getCurrentPhase() instanceof TutorialDelegateEndPhase)) {
 						player = game.getPlayerById(cookie.getValue());
 					}
 				}

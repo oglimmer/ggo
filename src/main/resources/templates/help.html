@@ -1,92 +1,41 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: layout('Help for Grid Game One', ~{::content})}">
-
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Field manual · Grid Game One', ~{::content})}">
 <th:block th:fragment="content">
-    <div class="jumbotron" style="text-align: center;">
-        <h1>How to Play</h1>
-        <p style="color: #7a9b8a; font-family: 'Share Tech Mono', monospace;">Field manual // tactical briefing</p>
-    </div>
-
-    <div class="help-content">
-        <h1>Goal of the game</h1>
-        <p>
-            The player who earns more points within 5 turns (each with 3 phases) wins the game.
-        </p>
-
-        <h1>Phases</h1>
-        <p>Each turn has 3 phases: draft, deploy, and combat/move.</p>
-
-        <h2>Draft phase</h2>
-        <p>
-            Each player drafts (buys) units. Each round a player gets 1,000 additional credits. Credits you don't spend
-            this turn are kept for next turn. Draft a unit by clicking on its icon at the bottom. Undo by
-            clicking the unit in your hand. Drafting is done for both players in parallel.
-            The deploy phase is started by the player having more credits left, or at a tie the player with fewer units, or at a tie
-            by random.
-        </p>
-        <h2>Deploy phase</h2>
-        <p>
-            Each player deploys one unit at a time, alternating. Each player must deploy all units in hand.
-            A unit can only be deployed on the player's side of the board, unless it's an Airborne unit.
-            Airborne units can be deployed anywhere on the player's side or next to
-            an existing unit which was on the board at the turn's start.
-        </p>
-        <h2>Combat / move phase</h2>
-        <p>
-            Each combat/move phase has 3 rounds. For each round a player can give each unit one command.
-            When all units have the desired command, press 'done' to see all commands issued by you and your opponent.
-            Press done again to execute all movements and attacks in parallel.
-        </p>
-
-        <h3>Command: Fortify</h3>
-        <p>
-            The default command. A "F" on a unit shows fortify. The unit will not move, support, or
-            bombard, but gets +1 defense strength.
-        </p>
-
-        <h3>Command: Move / attack</h3>
-        <p>
-            A unit can only move to a field with no other friendly unit located or commanded. If an enemy unit is on the
-            target field, both units fight and only one survives. Units also fight if they move across each other.
-            A red arrow indicates a move command.
-        </p>
-
-        <h3>Command: Support</h3>
-        <p>
-            A unit can support another friendly adjacent unit, giving +1 strength. A yellow arrow indicates support.
-            Note: A supported unit cannot move to a field not adjacent to the supporting unit.
-        </p>
-
-        <h3>Command: Bombard</h3>
-        <p>
-            Bombarding a unit removes it. A green arrow indicates a bombard command.
-        </p>
-
-        <h1>Scoring</h1>
-        <p>
-            For each enemy city <img id="city_green" th:src="@{/images/city_green.png}" /> you occupy at end of turn: 25 points.
-            For each kill during a moving attack: 10 points. For each bombardment: 5 points.
-        </p>
-
-        <h1>Units</h1>
-        <h2>Infantry <img th:src="@{/images/infantry_green.png}" /></h2>
-        <p>Strength: 1 (has support ability) &middot; Cost: 100</p>
-
-        <h2>Tank <img th:src="@{/images/tank_green.png}" /></h2>
-        <p>Strength: 2 (has support ability) &middot; Cost: 250</p>
-
-        <h2>Airborne <img th:src="@{/images/airborne_green.png}" /></h2>
-        <p>Strength: 1 (has support ability, can deploy into enemy side) &middot; Cost: 200</p>
-
-        <h2>Helicopter <img th:src="@{/images/helicopter_green.png}" /></h2>
-        <p>Strength: 1 (has support ability, can bombard within 1 field) &middot; Cost: 300</p>
-
-        <h2>Artillery <img th:src="@{/images/artillery_green.png}" /></h2>
-        <p>Strength: 0 (no support ability, can bombard within 2 fields) &middot; Cost: 300</p>
-    </div>
-
-    <script th:src="@{/webjars/requirejs/2.2.0/require.min.js}" data-main="/js/help.js"></script>
+    <article class="sheet guide">
+        <a class="back" th:href="@{/}"><i data-icon="back"></i>Main menu</a>
+        <h1>Field manual</h1>
+        <p>Score more points than your opponent over five turns. Green starts on the left and red on the right. Each side defends three cities.</p>
+        <div class="points">
+            <span><b>25</b>Hold an enemy city at turn end</span>
+            <span><b>10</b>Eliminate a unit while moving</span>
+            <span><b>5</b>Eliminate a unit by bombardment</span>
+        </div>
+        <details open>
+            <summary>Playing a turn</summary>
+            <p><b>Draft.</b> Both sides recruit in secret. You earn 1,000 credits per turn and keep what you save. Select a reserve to refund it before finishing your draft.</p>
+            <p><b>Deploy.</b> Take turns placing one unit on an empty hex on your half. The side with more credits left starts. Ties favor the smaller army, then a random side.</p>
+            <p><b>Combat.</b> In each of three rounds, choose a unit and a highlighted hex to give an order. Select the same unit twice to return it to fortify. Lock your orders to reveal both sides’ plans, then resolve the round. All orders take effect together.</p>
+        </details>
+        <details>
+            <summary>Unit roster</summary>
+            <div class="roster">
+                <p><img th:src="@{/images/unit0.webp}" alt=""><b>Infantry · 100</b>Strength 1. Can support adjacent allies.</p>
+                <p><img th:src="@{/images/unit2.webp}" alt=""><b>Airborne · 250</b>Strength 1. Can also deploy next to a friendly unit already on the map at the start of the turn.</p>
+                <p><img th:src="@{/images/unit1.webp}" alt=""><b>Tank · 250</b>Strength 2. Strongest in direct combat.</p>
+                <p><img th:src="@{/images/unit3.webp}" alt=""><b>Helicopter · 250</b>Strength 1. Can bombard an adjacent enemy.</p>
+                <p><img th:src="@{/images/unit4.webp}" alt=""><b>Artillery · 300</b>Strength 0. Can bombard up to two hexes away. Cannot support.</p>
+            </div>
+        </details>
+        <details>
+            <summary>Orders and combat</summary>
+            <p><b>Fortify · F.</b> Remain in place with +1 defense. This is the default order.</p>
+            <p><b>Move · Red arrow.</b> Advance one hex. Opposing units that meet or cross paths fight. The stronger unit survives. A tie removes both.</p>
+            <p><b>Support · Yellow arrow.</b> Give a friendly unit +1 strength. It must remain adjacent after moving.</p>
+            <p><b>Bombard · Blue arrow.</b> Artillery and helicopters eliminate an enemy in range regardless of its strength, unless that enemy fortifies this round.</p>
+        </details>
+        <button class="action primary" data-start="Tutorial"><i data-icon="cap"></i>Start tutorial</button>
+        <div role="alert" id="start-error"></div>
+        <p><a target="_blank" rel="noopener" href="https://www.youtube.com/embed/kCPBiaSKDY4">Watch the original video tutorial ↗</a></p>
+    </article>
 </th:block>
-
 </html>

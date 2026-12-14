@@ -21,7 +21,7 @@ public class JoinGameController extends BaseController {
 	@GetMapping("/JoinGame")
 	public String join(@RequestParam String gameId, HttpServletResponse response, RedirectAttributes redirectAttributes) {
 		Game game = Games.<Game> getGames().getGameById(gameId);
-		if (game.getPlayers().size() == 1) {
+		if (game != null && game.getPlayers().size() == 1) {
 			Player player = game.createPlayer();
 			game.startGame();
 			response.addCookie(new Cookie("playerId", player.getId()));

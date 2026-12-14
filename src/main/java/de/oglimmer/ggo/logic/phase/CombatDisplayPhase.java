@@ -1,5 +1,6 @@
 package de.oglimmer.ggo.logic.phase;
 
+import lombok.Getter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -21,6 +22,7 @@ public class CombatDisplayPhase extends BasePhase {
 
 	private static final long serialVersionUID = 1L;
 
+	@Getter
 	private CombatPhaseRoundCounter combatPhaseRoundCounter;
 	private CommandCenter ccDryRun;
 	private CommandCenter cc;

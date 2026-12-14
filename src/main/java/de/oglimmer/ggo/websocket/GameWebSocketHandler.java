@@ -37,30 +37,32 @@ public class GameWebSocketHandler extends TextWebSocketHandler {
             
             Game game = Games.<Game>getGames().getGameByPlayerId(commandMessage.getPid());
             if (game == null) {
-                // @TODO: send 'game not exists'
+                session.sendMessage(new TextMessage("{\"expired\":true}"));
                 log.warn("Game not found for player ID: {}", commandMessage.getPid());
                 return;
             }
             
-            Player player = game.getPlayerById(commandMessage.getPid());
-            if (player == null) {
-                log.warn("Player not found with ID: {}", commandMessage.getPid());
-                return;
+            synchronized (game) {
+                Player player = game.getPlayerById(commandMessage.getPid());
+                if (player == null) {
+                    log.warn("Player not found with ID: {}", commandMessage.getPid());
+                    return;
+                }
+
+                player.setLastAction(new Date());
+                player.setLastConnection(new Date());
+
+                if ("join".equals(commandMessage.getCmd())) {
+                    WebSocketSessionCache.INSTANCE.registerPlayer(player, session.getId());
+                }
+
+                game.getCurrentPhase().execCmd(player, commandMessage.getCmd(), commandMessage.getParam());
+                game.getCurrentPhase().updateMessages();
+                game.getCurrentPhase().updateModalDialgs();
+
+                MessageQueue messages = new MessageQueue(game);
+                messages.process();
             }
-            
-            player.setLastAction(new Date());
-            player.setLastConnection(new Date());
-            
-            if ("join".equals(commandMessage.getCmd())) {
-                WebSocketSessionCache.INSTANCE.registerPlayer(player, session.getId());
-            }
-            
-            game.getCurrentPhase().execCmd(player, commandMessage.getCmd(), commandMessage.getParam());
-            game.getCurrentPhase().updateMessages();
-            game.getCurrentPhase().updateModalDialgs();
-            
-            MessageQueue messages = new MessageQueue(game);
-            messages.process();
             
         } catch (Exception e) {
             log.error("Error processing message: {}", message.getPayload(), e);

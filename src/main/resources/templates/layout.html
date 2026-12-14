@@ -1,44 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout (title, content)">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content)">
 <head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title th:text="${title}">GridGameOne</title>
-	<link rel="stylesheet" th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}" />
-	<link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title th:text="${title}">Grid Game One</title>
+    <link rel="icon" th:href="@{/images/crest.svg}">
+    <link rel="preload" as="font" type="font/ttf" crossorigin th:href="@{/fonts/anton.ttf}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script defer th:src="@{/js/interface.js}"></script>
 </head>
 <body>
-
-	<nav class="navbar navbar-inverse navbar-default">
-      <div class="container">
-        <div class="navbar-header">
-          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-            <span class="sr-only">Toggle navigation</span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-            <span class="icon-bar"></span>
-          </button>
-          <a class="navbar-brand" th:href="@{/}">GridGameOne</a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-			<ul class="nav navbar-nav navbar-right">
-				<li><a th:href="@{/Help}" target="_blank">Instructions</a></li>
-			</ul>
-        </div>
-      </div>
-    </nav>
-
-    <div class="container" style="padding-top: 8px;">
-		<div th:if="${message}" class="alert alert-info" th:text="${message}"></div>
-
-		<th:block th:replace="${content}"></th:block>
-
-      <hr>
-
-      <footer>
-        <p>Created by <a href="http://oglimmer.de" target="_blank">oglimmer.de</a> &middot; <span th:text="${longVersion}">??</span> &middot; <a th:href="@{/Impressum}">Impressum / Privacy</a></p>
-      </footer>
-    </div>
-
+    <header class="toolbar">
+        <a class="brand" th:href="@{/}"><img th:src="@{/images/crest.svg}" alt="">Grid Game <b>One</b></a>
+        <a class="manual" target="_blank" rel="noopener" th:href="@{/Help}" title="Field manual" aria-label="Field manual"><i data-icon="book"></i><span>Field manual</span></a>
+        <button id="sound" title="Sound effects" aria-label="Sound effects"><i data-icon="sound"></i></button>
+        <button id="settings" title="Settings" aria-label="Settings"><i data-icon="settings"></i></button>
+        <button id="fullscreen" title="Full screen" aria-label="Full screen"><i data-icon="expand"></i></button>
+    </header>
+    <div th:if="${message}" class="notice" role="status" th:text="${message}"></div>
+    <main><th:block th:replace="${content}"></th:block></main>
+    <footer>
+        <span id="status" class="micro"><i></i><span>Server online</span></span>
+        <a href="https://oglimmer.de" target="_blank" rel="noopener">By oglimmer.de</a>
+        <a th:href="@{/Impressum}">Impressum / Privacy</a>
+    </footer>
+    <dialog id="preferences">
+        <form method="dialog">
+            <button class="close" aria-label="Close settings"><i data-icon="close"></i></button>
+            <h2>Settings</h2>
+            <label>Sound effects <input id="volume" type="range" min="0" max="100"></label>
+            <label>Reduce motion <input id="reduced" type="checkbox"></label>
+            <label>Show hex coordinates <input id="coords" type="checkbox"></label>
+            <button class="action primary">Done</button>
+        </form>
+    </dialog>
 </body>
 </html>

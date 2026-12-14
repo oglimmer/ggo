@@ -4,7 +4,6 @@ import de.oglimmer.ggo.websocket.WebSocketSessionCache;
 import de.oglimmer.ggo.websocket.WebSocketSessionCacheItem;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -61,29 +60,6 @@ public class Games {
 		Game game = games.get(gameId);
 		if (game != null && game.getPlayers().size() != 2) {
 			games.remove(gameId);
-		}
-	}
-
-	public void saveAll() {
-		try {
-			ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("/tmp/all-games.ser"));
-			oos.writeObject(games);
-			oos.close();
-		} catch (IOException e) {
-			log.error("Failed to save all games", e);
-		}
-	}
-
-	@SuppressWarnings("unchecked")
-	public void loadAll() {
-		try {
-			if (new File("/tmp/all-games.ser").exists()) {
-				ObjectInputStream ois = new ObjectInputStream(new FileInputStream("/tmp/all-games.ser"));
-				games = (Map<String, Game>) ois.readObject();
-				ois.close();
-			}
-		} catch (IOException | ClassNotFoundException e) {
-			log.error("Failed to load all games", e);
 		}
 	}
 

@@ -31,20 +31,22 @@ public class PlayerAi extends Player {
 	@Override
 	public void notifyForAction() {
 		CompletableFuture.runAsync(() -> {
-			if (getGame().getCurrentPhase() instanceof DraftPhase) {
-				strategy.draft();
-			} else if (getGame().getCurrentPhase() instanceof DeployPhase) {
-				strategy.deploy();
-			} else if (getGame().getCurrentPhase() instanceof CombatCommandPhase) {
-				strategy.command();
-			} else if (getGame().getCurrentPhase() instanceof CombatDisplayPhase) {
-				((CombatDisplayPhase) getGame().getCurrentPhase()).execDoneButton(this);
-			}
-			getGame().getCurrentPhase().updateMessages();
-			getGame().getCurrentPhase().updateModalDialgs();
+			synchronized (getGame()) {
+				if (getGame().getCurrentPhase() instanceof DraftPhase) {
+					strategy.draft();
+				} else if (getGame().getCurrentPhase() instanceof DeployPhase) {
+					strategy.deploy();
+				} else if (getGame().getCurrentPhase() instanceof CombatCommandPhase) {
+					strategy.command();
+				} else if (getGame().getCurrentPhase() instanceof CombatDisplayPhase) {
+					((CombatDisplayPhase) getGame().getCurrentPhase()).execDoneButton(this);
+				}
+				getGame().getCurrentPhase().updateMessages();
+				getGame().getCurrentPhase().updateModalDialgs();
 
-			MessageQueue messages = new MessageQueue(getGame());
-			messages.process();
+				MessageQueue messages = new MessageQueue(getGame());
+				messages.process();
+			}
 		});
 	}
 }

@@ -50,7 +50,7 @@ public class ChatGPTStrategy implements AiStrategy, Serializable {
               – Fortify (No move; +1 DEF)
               – Move / Attack (Move into empty hex **or** attack enemy in target hex; cannot enter friendly-occupied hex; if units swap hexes they fight, otherwise no combat.) 
               – Support (Grant adjacent friendly +1 STR; both must stay adjacent.)
-              – Bombard (Destroy enemy unit within range; only Helicopter [r = 1] or Artillery [r = 2])
+              – Bombard (Destroy enemy unit within range unless it fortifies this round; only Helicopter [r = 1] or Artillery [r = 2])
             
             SCORING (apply at end of each turn)
             • Hold enemy city  +25
@@ -63,8 +63,8 @@ public class ChatGPTStrategy implements AiStrategy, Serializable {
             |-------------|-----|---------------------------------------------|------|
             | Infantry    | 1  | Support                                      | 100 |
             | Tank        | 2  | Support                                      | 250 |
-            | Airborne    | 1  | Support; special deploy rule                 | 200 |
-            | Helicopter  | 1  | Support; Bombard (r = 1)                     | 300 |
+            | Airborne    | 1  | Support; special deploy rule                 | 250 |
+            | Helicopter  | 1  | Support; Bombard (r = 1)                     | 250 |
             | Artillery   | 0  | Bombard (r = 2); **cannot** Support          | 300 |
             
             ──────────────────────────────── END RULES ─────────────────────────────

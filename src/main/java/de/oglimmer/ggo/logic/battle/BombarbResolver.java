@@ -32,6 +32,12 @@ public class BombarbResolver extends BaseBattleResolver {
             log.error("Unit is null of command {}", c.toString());
             return;
         }
+        Command targetCmd = getCc().getByUnit(c.targetField().getUnit());
+        if (targetCmd != null && targetCmd.commandType().isFortify()) {
+            // A fortified unit takes cover and survives a bombard.
+            log.debug("Bombard by {} failed, target {} is fortified", c.unit(), c.targetField().getUnit());
+            return;
+        }
         targetByBombard.add(new Units(c.targetField().getUnit(), c.unit()));
         score(c.unit(), getCc());
         log.debug("Unit {} marked to be killed due to bombard by {}", c.targetField().getUnit(), c.unit());

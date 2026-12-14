@@ -1,6 +1,9 @@
 package de.oglimmer.ggo.web;
 
 import de.oglimmer.ggo.logic.ai.ChatGPTStrategy;
+import de.oglimmer.ggo.logic.ai.RandomStrategy;
+import de.oglimmer.ggo.logic.ai.StrongStrategy;
+import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -13,17 +16,20 @@ import lombok.NoArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @AllArgsConstructor
 @Controller
 public class CreateAiQueryController extends BaseController {
 
 	@GetMapping("/CreateAiQuery")
-	public ResponseEntity<Result> show(HttpServletResponse response) {
+	public ResponseEntity<Result> show(HttpServletResponse response,
+			@Value("${app.use-chatgpt:false}") boolean useChatGPT,
+			@RequestParam(defaultValue = "hard") String level) {
 		Game game = Games.<Game>getGames().createGame();
 		Player player = game.createPlayer();
-		game.createAiPlayer(ChatGPTStrategy.class);
-//		game.createAiPlayer(RandomStrategy.class);
+		game.createAiPlayer(useChatGPT ? ChatGPTStrategy.class
+				: "easy".equals(level) ? RandomStrategy.class : StrongStrategy.class);
 		game.getCurrentPhase().init();
 		response.addCookie(new Cookie("playerId", player.getId()));
 		return ResponseEntity.ok(new Result(player.getId()));

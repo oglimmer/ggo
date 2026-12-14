@@ -1,44 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Create Game by Email - GridGameOne', ~{::content})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Play by email · Grid Game One', ~{::content})}">
 <th:block th:fragment="content">
-
-    <div class="jumbotron">
-        <h3>Play by Email</h3>
-        <p style="color: #7a9b8a; margin-bottom: 24px; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem;">
-            We won't store your email addresses permanently. As soon as the game ends, your personal email address is removed from memory.
-        </p>
-
-        <div th:if="${#fields.hasErrors('createGameForm')}" class="alert alert-danger">
-            <ul style="margin: 0; padding-left: 20px;">
-                <li th:each="err : ${#fields.errors('createGameForm.*')}" th:text="${err}"></li>
-            </ul>
-        </div>
-
+    <section class="sheet">
+        <a class="back" th:href="@{/CreateGame}"><i data-icon="back"></i>Multiplayer</a>
+        <h1>Play by email</h1>
+        <p>Invite a friend and get a link when it’s your turn. We remove both addresses from the game when it expires.</p>
         <form th:action="@{/CreateGameByEmail}" th:object="${createGameForm}" method="post">
-            <div class="form-group">
-                <label>Your email address</label>
-                <input th:field="*{email1}" class="form-control" />
-                <span th:if="${#fields.hasErrors('email1')}" th:errors="*{email1}" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label>Opponent's email address</label>
-                <input th:field="*{email2}" id="email2" class="form-control" />
-                <span th:if="${#fields.hasErrors('email2')}" th:errors="*{email2}" class="text-danger"></span>
-                <div style="margin-top: 8px;">
-                    <input th:field="*{searchForOne}" type="checkbox" id="searchForOne" />
-                    <label for="searchForOne" style="font-weight: 400; color: #4a6a58; font-size: 0.8rem; text-transform: none; letter-spacing: 0;">
-                        I don't have an opponent, use player's database (no longer supported due to GDPR)
-                    </label>
-                </div>
-            </div>
-            <div style="display: flex; gap: 12px; margin-top: 24px;">
-                <button type="submit" class="btn btn-primary">Create Game</button>
-                <a th:href="@{/}" class="btn btn-primary" style="background-color: rgba(74, 106, 88, 0.15) !important; border-color: #4a6a58 !important; color: #7a9b8a !important;">Cancel</a>
-            </div>
+            <label for="email1">Your email</label>
+            <input th:field="*{email1}" type="email" required>
+            <span role="alert" th:errors="*{email1}"></span>
+            <label for="email2">Opponent’s email</label>
+            <input th:field="*{email2}" type="email" required>
+            <span role="alert" th:errors="*{email2}"></span>
+            <button class="action primary">Send invitation</button>
         </form>
-    </div>
-
-    <script data-main="js/createGameByEmail.js" th:src="@{/webjars/requirejs/2.2.0/require.min.js}"></script>
-
+    </section>
 </th:block>
 </html>

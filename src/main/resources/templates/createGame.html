@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Create Game - GridGameOne', ~{::content})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Multiplayer · Grid Game One', ~{::content})}">
 <th:block th:fragment="content">
-
-    <div class="jumbotron">
-        <div id="divWaitingForOtherPlayer" class="waiting-status" style="display:none">
-            <h3>Game <span id="gameId"></span> created</h3>
-            <p>Waiting for another player to join <span id="waitingProgress"></span></p>
-            <p style="font-size: 0.8rem; color: #4a6a58; margin-top: 16px; font-family: 'Share Tech Mono', monospace;">
-                We notified <span id="numberOfNotifications"></span> by email.
-                If no one joins, you can register for email notifications on the landing page
-                or create a play-by-email game.
-            </p>
+    <section class="sheet lobby">
+        <a class="back" th:href="@{/}"><i data-icon="back"></i>Main menu</a>
+        <h1>Multiplayer</h1>
+        <div id="lobby">
+            <button id="host" class="action primary"><i data-icon="users"></i>Host public game<i data-icon="arrow"></i></button>
+            <h3>Open games</h3>
+            <div id="matches">Looking for games…</div>
+            <th:block th:if="${emailEnabled}">
+                <a class="action" th:href="@{/CreateGameByEmail}">Play by email<i data-icon="arrow"></i></a>
+                <details>
+                    <summary>Game alerts</summary>
+                    <form th:action="@{/Landing}" method="post">
+                        <label for="email">Get an email when a game opens</label>
+                        <input type="email" name="email" id="email" placeholder="Your email address" required>
+                        <p>By registering, you agree to let us store your email for game alerts. You can unsubscribe at any time. See our <a th:href="@{/Impressum}">privacy policy</a>.</p>
+                        <button class="action">Register</button>
+                    </form>
+                </details>
+            </th:block>
         </div>
-        <div id="divChooseType">
-            <h3>Choose a game mode</h3>
-            <div class="game-type-grid">
-                <button id="btnRealTime" class="game-type-card">You vs Human</button>
-                <button id="btnAi" class="game-type-card">You vs A.I.</button>
-                <button id="btnTutorial" class="game-type-card">Tutorial</button>
-            </div>
+        <div id="waiting" hidden>
+            <h3>Waiting for an opponent…</h3>
+            <p>Your public game <b id="name"></b> is open. Share the link or wait for another player to join from the lobby.</p>
+            <input id="invite" readonly aria-label="Game link">
+            <button class="action primary" id="copy">Copy invite link</button>
+            <button class="action" id="cancel">Cancel game</button>
         </div>
-    </div>
-
-    <script data-main="js/createGame.js" th:src="@{/webjars/requirejs/2.2.0/require.min.js}"></script>
-
+        <p id="lobby-error" role="alert"></p>
+    </section>
+    <script defer th:src="@{/js/createGame.js}"></script>
 </th:block>
 </html>

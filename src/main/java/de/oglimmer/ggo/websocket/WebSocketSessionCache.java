@@ -115,7 +115,7 @@ public enum WebSocketSessionCache {
 
     public WebSocketSession get(Player player) {
         WebSocketSessionCacheItem findFirst = getItem(player);
-        if (findFirst != null) {
+        if (findFirst != null && !findFirst.isDisconnected()) {
             WebSocketSession session = findFirst.getSession().get();
             if (session != null) {
                 log.debug("get Session for player {} = {}", player.getSide(), session.getId());
@@ -143,11 +143,15 @@ public enum WebSocketSessionCache {
                 String messageText = objectMapper.writeValueAsString(message);
                 session.sendMessage(new TextMessage(messageText));
                 log.debug("Sent message to player {}: {}", player.getSide(), messageText);
+            } catch (IllegalStateException e) {
+                // Both players can close their tabs during the same update.
+                if (session.isOpen()) throw e;
+                log.debug("Player {} disconnected during update", player.getSide());
             } catch (IOException e) {
                 log.error("Failed to send message to player {}", player.getSide(), e);
             }
         } else {
-            log.warn("Discard messages as player {} not connected", player.getSide());
+            log.debug("Discard messages as player {} not connected", player.getSide());
         }
     }
 }

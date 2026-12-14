@@ -5,7 +5,7 @@ import lombok.Getter;
 public enum UnitType {
 
     INFANTERY("infantry", 1, true, 100), TANK("tank", 2, true, 250), AIRBORNE("airborne", 1, true,
-            200), HELICOPTER("helicopter", 1, true, 300), ARTILLERY("artillery", 0, false, 300);
+            250), HELICOPTER("helicopter", 1, true, 250), ARTILLERY("artillery", 0, false, 300);
 
     private String name;
 

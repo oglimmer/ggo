@@ -24,7 +24,7 @@ warn()    { echo -e "${YELLOW}[WARNING]${NC} $*"; }
 error()   { echo -e "${RED}[ERROR]${NC} $*" >&2; }
 
 # --- Defaults ---
-COMMAND="build"
+COMMAND=""
 VERBOSE=false
 NO_RESTART=false
 NO_PUSH=false
@@ -37,7 +37,7 @@ usage() {
 Usage: $(basename "$0") [command] [options]
 
 Commands:
-  build       Build and deploy (default)
+  build       Build and deploy
   release     Create a new release with version bumping
   show        Show current version
 
@@ -68,6 +68,11 @@ while [[ $# -gt 0 ]]; do
         *) error "Unknown option: $1"; usage; exit 1 ;;
     esac
 done
+
+if [[ -z "$COMMAND" ]]; then
+    usage
+    exit 0
+fi
 
 # --- Prerequisites ---
 check_prerequisites() {

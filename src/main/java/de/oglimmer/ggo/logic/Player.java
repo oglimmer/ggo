@@ -88,13 +88,15 @@ public class Player {
 	}
 
 	public void updateUI() {
-		BasePhase currentPhase = game.getCurrentPhase();
-		if (currentPhase != null) {
-			currentPhase.updateMessages();
-			currentPhase.updateModalDialgs();
+		synchronized (game) {
+			BasePhase currentPhase = game.getCurrentPhase();
+			if (currentPhase != null) {
+				currentPhase.updateMessages();
+				currentPhase.updateModalDialgs();
+			}
+			MessageQueue messages = new MessageQueue(game);
+			messages.process();
 		}
-		MessageQueue messages = new MessageQueue(game);
-		messages.process();
 	}
 
 	public void notifyForAction() {

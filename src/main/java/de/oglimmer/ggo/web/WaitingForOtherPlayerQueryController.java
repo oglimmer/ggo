@@ -18,7 +18,9 @@ public class WaitingForOtherPlayerQueryController extends BaseController {
 	public ResponseEntity<Result> show(@RequestParam String gameId) {
 		Game game = Games.<Game> getGames().getGameById(gameId);
 		Result resultJson;
-		if (game.getPlayers().size() == 2) {
+		if (game == null) {
+			resultJson = new Result("expired");
+		} else if (game.getPlayers().size() == 2) {
 			resultJson = new Result("redirect");
 		} else {
 			resultJson = new Result("wait");

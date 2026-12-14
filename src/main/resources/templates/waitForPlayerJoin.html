@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout :: layout('Waiting for Player to Join', ~{::content})}">
-
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Waiting for player · Grid Game One', ~{::content})}">
 <th:block th:fragment="content">
-    <div class="jumbotron" style="text-align: center;">
-        <h3>Players have been notified</h3>
-        <p style="color: #6b7280;">
-            As soon as someone accepts to join your game, you will receive an email.
-        </p>
-    </div>
+    <section class="sheet">
+        <h1>Invitation sent</h1>
+        <p>We’ll email you when an opponent joins.</p>
+        <a class="action" th:href="@{/}">Main menu</a>
+    </section>
 </th:block>
-
 </html>
